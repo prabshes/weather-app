@@ -1,169 +1,69 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=477, initial-scale=1.0" />
-    <title>weather_app</title>
-    <link rel="stylesheet" href="weather.css" />
-    <script defer src="weather.js"></script>
-  </head>
-  <body>
-    <!-- This is version__1 -->
-    <!-- <div class="container">
-      <div class="main"></div>
-
-      <div class="detail">
-        <div class="txt">
-          <h3>DETAIL</h3>
-        </div>
-
-        <div class="wraper">
-          <div class="box detail_box-1"></div>
-          <div class="box detail_box-2"></div>
-          <div class="box detail_box-3"></div>
-          <div class="box detail_box-4"></div>
-          <div class="box detail_box-5"></div>
-          <div class="box detail_box-6"></div>
-        </div>
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Weatherboard</title>
+  <link rel="stylesheet" href="weather.css">
+  <script defer src="weather.js"></script>
+</head>
+<body>
+  <main class="dashboard">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></span>Weatherboard</div>
+      <button id="locate" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1"/></svg><span id="locate-label">Use my location</span></button>
+    </header>
+    <form id="city-search" class="city-search" role="search" aria-label="Weather by city">
+      <label for="city-query">Search for a city</label>
+      <div class="search-row">
+        <input id="city-query" type="search" placeholder="e.g. Melbourne or Kathmandu" maxlength="100" autocomplete="off" required>
+        <button id="city-submit" type="submit">Search</button>
       </div>
-    </div>
-  This is css file
-  
-
-.container {
-  width: 477px;
-  height: 100vh;
-  background-image: url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1932&q=80");
-  /* / overflow: hidden; */
-
-  display: flex;
-  flex-direction: column;
-
-  align-items: center;
-  justify-content:flex-end;
-  position: relative;
-}
-.main {
-  width: 90%;
-  height: 40%;
-  background: #000;
-  position: absolute;
-  top: 10%;
-  background: linear-gradient(
-    182.94deg,
-    rgba(176, 183, 174, 0.5) 24.99%,
-    rgba(0, 0, 0, 0) 100.71%
-  );
-  border-radius: 9px;
-}
-.detail {
-  width: 90%;
-  height: 40%;
-  background: rgb(223, 8, 8);
-  position: absolute;
-  bottom: 10%;
-  background: linear-gradient(
-    1.6deg,
-    rgba(176, 183, 174, 0.5) -13.48%,
-    rgba(0, 0, 0, 0) 171.88%
-  );
-  border-radius: 9px 9px 0px 0px;
-  font-family: Arial, Helvetica, sans-serif;
-  font-weight: 600;
-  font-size: 20px;
-
-  /* or 29px */
-
-  letter-spacing: 0.01em;
-
-  color: rgba(255, 255, 255, 0.81);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  overflow: hidden;
-}
-.txt {
-  /* background: #000; */
-  width: 100%;
-  margin-left: 25px;
-  /* padding: 10px; */
-}
-.wraper {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 50px;
-  place-items: center;
-  align-items: center;
-  padding: 20px;
-  /* background: #000; */
-}
-.box {
-  width: 100px;
-  height: 100px;
-
-  /* background: rgba(172, 144, 60, 0.18); */
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  box-sizing: border-box;
-  border-radius: 8px;
-}
-
-  
-  -->
-
-    <!-- This is version__2 -->
-
-    <div class="container">
-      <div class="header">
-        <h3>WEATHER</h3>
+    </form>
+    <ul id="city-results" class="city-results" aria-label="Matching cities" hidden></ul>
+    <div id="status" class="status" role="status">Showing sample weather. Search for a city, or share approximate coordinates with Open-Meteo using the location button.</div>
+    <section class="hero" aria-labelledby="city">
+      <div class="hero-info">
+        <div class="eyebrow"><span class="indicator"></span><span id="mode">Sample conditions</span></div>
+        <h1 id="city" tabindex="-1">Melbourne</h1>
+        <p id="updated">Example dashboard</p>
+        <div class="reading"><span id="temperature">23</span><span class="unit">°C</span></div>
+        <p id="condition">Partly cloudy</p>
       </div>
-      <div class="wrapper">
-        <!-- <div class="main">
-          <h4 class="current_city">${data.name}</h4>
-          <p class="current_status">${data.weather[0].description}</p>
-          <img
-            class="img__png"
-            src="${data.weather[0].icon}.png"
-            alt="Cloudy"
-          />
-          <h1 class="current__tempreture">${300 - data.main.temp}° C</h1>
-          <p class="current__date">Sunday,07:00 am</p>
-        </div>
-        <div class="detail">
-          <p>Sunrise<br />07:10 am</p>
-          <p>Feels Like<br />${300 - data.main.feels_like}°</p>
-          <p>Humidity<br />${data.main.humidity}%</p>
-          <p>Sunset<br />06:15 pm</p>
-          <p>Dew Point<br />${300 - data.main.temp_min}°</p>
-          <p>Wind<br />${data.wind.speed}km/h</p>
-        </div> -->
+      <div class="illustration" aria-hidden="true">
+        <svg id="sample-art" viewBox="0 0 400 290" fill="none">
+          <defs>
+            <linearGradient id="sun-fill" x1="110" y1="45" x2="245" y2="205" gradientUnits="userSpaceOnUse"><stop stop-color="#fff1ba"/><stop offset=".57" stop-color="#ffbf76"/><stop offset="1" stop-color="#fc857c"/></linearGradient>
+            <linearGradient id="cloud-fill" x1="194" y1="130" x2="265" y2="250" gradientUnits="userSpaceOnUse"><stop stop-color="#f5f2ff"/><stop offset="1" stop-color="#989af0"/></linearGradient>
+          </defs>
+          <circle cx="213" cy="143" r="129" stroke="#c9c4ff" stroke-opacity=".15"/>
+          <circle cx="213" cy="143" r="108" stroke="#c9c4ff" stroke-opacity=".24" stroke-dasharray="3 9"/>
+          <circle cx="169" cy="113" r="61" fill="url(#sun-fill)"/>
+          <path d="M118 223a28 28 0 0 1 28-28h13a53 53 0 0 1 104-15 37 37 0 1 1 15 71H146a28 28 0 0 1-28-28Z" fill="url(#cloud-fill)"/>
+          <path d="M312 65v22m-11-11h22M78 170v14m-7-7h14" stroke="#e0d8ff" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="275" cy="105" r="3" fill="#ffe0a0"/><circle cx="107" cy="54" r="3" fill="#c6bbff"/>
+        </svg>
+        <span id="weather-icon" hidden></span>
       </div>
-      <div class="footer">
-        <p>&copy; Copyright by Prabin Shrestha.</p>
-      </div>
-    </div>
-
-    <!--
-       <div class="main">
-        <h4 class="current_city">New York</h4>
-        <p class="current_status">Partly Cloudy</p>
-        <img
-          class="img__png"
-          src="https://www.clipartmax.com/png/middle/129-1293850_download-icon-mostly-cloudy-weather-icon.png"
-          alt="Cloudy"
-        />
-        <h1 class="current__tempreture">25° C</h1>
-        <p class="current__date">Sunday,07:00 am</p>
-      </div>
-      <div class="detail">
-        <p>Sunrise<br />07:10 am</p>
-        <p>Feels Like<br />25°</p>
-        <p>Humidity<br />53%</p>
-        <p>Sunset<br />06:15 pm</p>
-        <p>Dew Point<br />10°</p>
-        <p>Wind<br />10km/h</p>
-      </div>
-    -->
-  </body>
+    </section>
+    <section class="details" aria-labelledby="details-title">
+      <h2 id="details-title">Weather details</h2>
+      <dl class="metrics">
+        <div class="metric"><dt><span class="metric-icon tone-0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13V5a2 2 0 1 1 4 0v8a4 4 0 1 1-4 0Zm2-5v8"/></svg></span>Feels like</dt><dd id="feels">22 °C</dd></div>
+        <div class="metric"><dt><span class="metric-icon tone-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg></span>Humidity</dt><dd id="humidity">58%</dd></div>
+        <div class="metric"><dt><span class="metric-icon tone-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h13a2.5 2.5 0 1 0-2.5-2.5M2 12h17a2 2 0 1 1-2 2M4 16h8a2 2 0 1 1-2 2"/></svg></span>Wind speed</dt><dd id="wind">14 km/h</dd></div>
+        <div class="metric"><dt><span class="metric-icon tone-0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2S5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13Z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg></span>Dew point</dt><dd id="dew">14 °C</dd></div>
+        <div class="metric"><dt><span class="metric-icon tone-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M7 15a5 5 0 1 1 10 0m-5-9V2m-7 7L3 7m16 2 2-2"/></svg></span>Sunrise</dt><dd id="sunrise">5:48 am</dd></div>
+        <div class="metric"><dt><span class="metric-icon tone-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 15a8 8 0 1 1-11-11 8 8 0 0 0 11 11Z"/></svg></span>Sunset</dt><dd id="sunset">8:34 pm</dd></div>
+      </dl>
+    </section>
+    <section class="forecast" aria-labelledby="forecast-title">
+      <h2 id="forecast-title">5-day forecast</h2>
+      <p id="forecast-note" class="forecast-note">Search for a city or use your location to load the forecast.</p>
+      <ul id="forecast-days" class="forecast-days" hidden></ul>
+    </section>
+    <footer><span>Built by Prabin Shrestha</span><span>Data: <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), rounded for display</span></footer>
+  </main>
+</body>
 </html>
